@@ -183,7 +183,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   _enemySoulPrefab: {fileID: 6741157195371321074, guid: c4e40fb45533ab54cbb34ae792133448, type: 3}
   _speed: 2
-  _health: 3
+  _health: 5
   _attackCooldown: 1
 --- !u!114 &5192731868841577138
 MonoBehaviour:

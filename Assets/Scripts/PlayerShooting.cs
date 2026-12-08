@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerShooting : MonoBehaviour
 {
     [SerializeField] private GameObject _bulletPrefab;
+    [SerializeField] private int _bulletDamage = 1;
     [SerializeField] private float _fireRate = 0.2f;
 
     private IObjectPool<Bullet> _bulletPool;
@@ -99,7 +100,10 @@ public class PlayerShooting : MonoBehaviour
 
     private void OnDestroyBullet(Bullet bullet)
     {
-        Destroy(bullet.gameObject);
+        if (bullet != null)
+        {
+            Destroy(bullet.gameObject);
+        }                    
     }
 
     private void ShootBullet(Vector2 direction)
@@ -112,6 +116,8 @@ public class PlayerShooting : MonoBehaviour
         
         Bullet bullet = _bulletPool.Get();
 
+        bullet.Init(_bulletDamage);
+
         bullet.transform.position = transform.position;
 
         Rigidbody2D bulletRb = bullet.GetComponent<Rigidbody2D>();
@@ -121,4 +127,6 @@ public class PlayerShooting : MonoBehaviour
             bulletRb.linearVelocity = direction.normalized * _bulletSpeed;
         }
     }
+
+    public void IncreaseDamage(int amount) => _bulletDamage += amount;
 }
