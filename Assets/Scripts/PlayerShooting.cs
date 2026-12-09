@@ -6,7 +6,7 @@ public class PlayerShooting : MonoBehaviour
 {
     [SerializeField] private GameObject _bulletPrefab;
     [SerializeField] private int _bulletDamage = 1;
-    [SerializeField] private float _fireRate = 0.2f;
+    [SerializeField] private float _fireRate = 0.4f;
 
     private IObjectPool<Bullet> _bulletPool;
 
@@ -129,4 +129,5 @@ public class PlayerShooting : MonoBehaviour
     }
 
     public void IncreaseDamage(int amount) => _bulletDamage += amount;
+    public void IncreaseFireRate(float multiplier) => _fireRate = Mathf.Max(0.05f, _fireRate * multiplier);
 }
