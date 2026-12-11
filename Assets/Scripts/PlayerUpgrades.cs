@@ -41,7 +41,7 @@ public class PlayerUpgrades : MonoBehaviour
 
     public void UpgradeFireRate()
     {
-        _playerShooting.IncreaseFireRate(0.1f);
+        _playerShooting.IncreaseFireRate(0.85f);
         _upgradePanel.SetActive(false);
         Time.timeScale = 1f;
     }
