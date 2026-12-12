@@ -9,10 +9,21 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D _rb;
     private Vector2 _moveInput;
     private Vector2 _lookDir;
+    private Vector2 _minBounds;
+    private Vector2 _maxBounds;
+
+    private float _halfPlayerSize = 0.15f;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Start()
+    {
+        Camera cam = Camera.main;
+        _minBounds = cam.ViewportToWorldPoint(new Vector2(0, 0));
+        _maxBounds = cam.ViewportToWorldPoint(new Vector2(1, 1));
     }
 
     private void Update()
@@ -49,7 +60,29 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        _rb.linearVelocity = _moveInput.normalized * _speed;
+        Vector2 velocity = _moveInput.normalized * _speed;
+        Vector2 clampedPosition = _rb.position;
+
+        float minX = _minBounds.x + _halfPlayerSize;
+        float maxX = _maxBounds.x - _halfPlayerSize;
+        float minY = _minBounds.y + _halfPlayerSize;
+        float maxY = _maxBounds.y - _halfPlayerSize;
+
+        clampedPosition.x = Mathf.Clamp(clampedPosition.x, minX, maxX);
+        clampedPosition.y = Mathf.Clamp(clampedPosition.y, minY, maxY);
+
+        if ((clampedPosition.x <= minX && velocity.x < 0f) || (clampedPosition.x >= maxX && velocity.x > 0f))
+        {
+            velocity.x = 0f;
+        }
+
+        if ((clampedPosition.y <= minY && velocity.y < 0f) || (clampedPosition.y >= maxY && velocity.y > 0f))
+        {
+            velocity.y = 0f;
+        }
+
+        _rb.linearVelocity = velocity;
+        _rb.position = clampedPosition;
     }
 
     public void IncreaseSpeed(float amount) => _speed += amount;
