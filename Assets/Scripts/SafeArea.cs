@@ -4,7 +4,7 @@ public class SafeArea : MonoBehaviour
 {
     private RectTransform rectTransform;
 
-    private void Start()
+    private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
 

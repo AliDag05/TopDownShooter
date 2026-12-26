@@ -1,21 +1,22 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] private RectTransform _topHudRect;
     [SerializeField] private float _speed = 10.0f;
     
     private Rigidbody2D _rb;
+
     private Vector2 _moveInput;
-    private Vector2 _lookDir;
+    //private Vector2 _lookDir;
     private Vector2 _minBounds;
     private Vector2 _maxBounds;
 
     private float _halfPlayerSize = 0.15f;
 
     private void Awake()
-    {
+    {        
         _rb = GetComponent<Rigidbody2D>();
     }
 
@@ -24,6 +25,15 @@ public class PlayerMovement : MonoBehaviour
         Camera cam = Camera.main;
         _minBounds = cam.ViewportToWorldPoint(new Vector2(0, 0));
         _maxBounds = cam.ViewportToWorldPoint(new Vector2(1, 1));
+        if (_topHudRect != null)
+        {
+            Vector3[] corners = new Vector3[4];
+
+            Canvas.ForceUpdateCanvases();
+
+            _topHudRect.GetWorldCorners(corners);
+            _maxBounds.y = cam.ScreenToWorldPoint(corners[0]).y;
+        }
     }
 
     private void Update()
@@ -41,11 +51,11 @@ public class PlayerMovement : MonoBehaviour
             if (Keyboard.current.dKey.isPressed) moveInput.x = 1f;
         }
 
-        if (Gamepad.current != null) 
-        { 
-            _moveInput = Gamepad.current.leftStick.ReadValue(); 
-            _lookDir = Gamepad.current.rightStick.ReadValue(); 
-        }
+        //if (Gamepad.current != null) 
+        //{ 
+        //    _moveInput = Gamepad.current.leftStick.ReadValue(); 
+        //    _lookDir = Gamepad.current.rightStick.ReadValue(); 
+        //}
 
         if (moveInput == Vector2.zero && Gamepad.current != null)
         {
